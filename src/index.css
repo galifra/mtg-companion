@@ -11,7 +11,7 @@ html, body, #root {
 
 body {
   background:
-    linear-gradient(180deg, rgba(15, 14, 19, 0.88) 0%, rgba(15, 14, 19, 0.94) 45%, #0f0e13 85%),
+    linear-gradient(180deg, rgba(15, 14, 19, 0.35) 0%, rgba(15, 14, 19, 0.5) 55%, rgba(15, 14, 19, 0.75) 100%),
     url('./assets/battle-background.webp');
   background-size: cover;
   background-position: top center;

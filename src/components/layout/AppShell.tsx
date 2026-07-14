@@ -5,6 +5,7 @@ const links = [
   { to: '/decks', label: 'Decks' },
   { to: '/wishlist', label: 'Wishlist' },
   { to: '/trade', label: 'Trade & Buylist' },
+  { to: '/settings', label: 'Settings' },
 ]
 
 export function AppShell() {

@@ -5,6 +5,7 @@ import { DecksPage } from './pages/DecksPage'
 import { DeckEditorPage } from './pages/DeckEditorPage'
 import { WishlistPage } from './pages/WishlistPage'
 import { TradeBinderPage } from './pages/TradeBinderPage'
+import { SettingsPage } from './pages/SettingsPage'
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="/decks/:deckId" element={<DeckEditorPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/trade" element={<TradeBinderPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/collection" replace />} />
         </Route>
       </Routes>

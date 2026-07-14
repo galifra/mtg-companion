@@ -10,6 +10,7 @@ export interface CollectionEntry {
   purchasePriceUsd?: number
   notes?: string
   dateAdded: string
+  forTrade?: boolean
 }
 
 export interface WishlistEntry {
@@ -19,4 +20,22 @@ export interface WishlistEntry {
   priority: 'low' | 'medium' | 'high'
   maxPriceUsd?: number
   dateAdded: string
+}
+
+export interface PriceSnapshot {
+  id: string
+  cardId: string
+  usd: number | null
+  usdFoil: number | null
+  capturedAt: string
+  /** YYYY-MM-DD, used to dedupe to one snapshot per card per day */
+  day: string
+}
+
+export interface BuylistQuote {
+  id: string
+  cardId: string
+  vendor: string
+  priceUsd: number
+  quotedAt: string
 }

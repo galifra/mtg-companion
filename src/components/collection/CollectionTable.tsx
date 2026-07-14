@@ -70,6 +70,7 @@ export function CollectionTable() {
               <th className="px-3 py-2">Foil</th>
               <th className="px-3 py-2">Price</th>
               <th className="px-3 py-2">Total</th>
+              <th className="px-3 py-2">Trade</th>
               <th className="px-3 py-2"></th>
             </tr>
           </thead>
@@ -103,6 +104,13 @@ export function CollectionTable() {
                   </td>
                   <td className="px-3 py-2 text-white/70">{price ? `$${price.toFixed(2)}` : '—'}</td>
                   <td className="px-3 py-2 font-medium text-emerald-400">${(price * e.quantity).toFixed(2)}</td>
+                  <td className="px-3 py-2">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(e.forTrade)}
+                      onChange={(ev) => updateEntry(e.id, { forTrade: ev.target.checked })}
+                    />
+                  </td>
                   <td className="px-3 py-2">
                     <button onClick={() => removeEntry(e.id)} className="text-white/40 hover:text-red-400">
                       Remove

@@ -3,6 +3,8 @@ import { NavLink, Outlet } from 'react-router-dom'
 const links = [
   { to: '/collection', label: 'Collection' },
   { to: '/decks', label: 'Decks' },
+  { to: '/wishlist', label: 'Wishlist' },
+  { to: '/trade', label: 'Trade & Buylist' },
 ]
 
 export function AppShell() {

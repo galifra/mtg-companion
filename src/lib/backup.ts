@@ -3,7 +3,7 @@ import type { ScryfallCard } from '../types/card'
 import type { BuylistQuote, CollectionEntry, PriceSnapshot, WishlistEntry } from '../types/collection'
 import type { Deck, DeckCard } from '../types/deck'
 
-interface BackupFile {
+export interface BackupFile {
   version: 1
   exportedAt: string
   tables: {
@@ -44,12 +44,10 @@ export function downloadBackup(backup: BackupFile): void {
   URL.revokeObjectURL(url)
 }
 
-/** Restores from a backup file. Merges by primary key — existing rows with the same id are overwritten. */
-export async function importBackup(file: File): Promise<{ restored: number }> {
-  const text = await file.text()
-  const parsed = JSON.parse(text) as BackupFile
+/** Merges a backup into the local database. Existing rows with the same id are overwritten (last-write-wins). */
+export async function restoreBackup(parsed: BackupFile): Promise<{ restored: number }> {
   if (parsed.version !== 1 || !parsed.tables) {
-    throw new Error('Unrecognized backup file format.')
+    throw new Error('Unrecognized backup format.')
   }
   const { cards, collection, wishlist, decks, deckCards, buylistQuotes, priceHistory } = parsed.tables
 
@@ -70,4 +68,10 @@ export async function importBackup(file: File): Promise<{ restored: number }> {
   const restored =
     cards.length + collection.length + wishlist.length + decks.length + deckCards.length + buylistQuotes.length + priceHistory.length
   return { restored }
+}
+
+export async function importBackup(file: File): Promise<{ restored: number }> {
+  const text = await file.text()
+  const parsed = JSON.parse(text) as BackupFile
+  return restoreBackup(parsed)
 }

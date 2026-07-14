@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { downloadBackup, exportBackup, importBackup } from '../lib/backup'
+import { DeviceSyncPanel } from '../components/settings/DeviceSyncPanel'
 
 export function SettingsPage() {
   const [status, setStatus] = useState<string | null>(null)
@@ -32,8 +33,7 @@ export function SettingsPage() {
         <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-white/60">Backup &amp; transfer</h2>
         <p className="mb-4 text-xs text-white/50">
           Everything in The Stack is stored only on this device. Export a backup file to move your collection, decks,
-          wishlist, and trade data to another device, or to keep a safety copy. Cloud sync across devices is planned
-          for a future update.
+          wishlist, and trade data to another device, or to keep a safety copy.
         </p>
         <div className="flex flex-wrap gap-2">
           <button
@@ -62,6 +62,10 @@ export function SettingsPage() {
         </div>
         {status && <p className="mt-3 text-xs text-emerald-400">{status}</p>}
         {error && <p className="mt-3 text-xs text-red-400">{error}</p>}
+      </div>
+
+      <div className="mt-4">
+        <DeviceSyncPanel />
       </div>
     </div>
   )

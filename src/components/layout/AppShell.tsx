@@ -10,7 +10,7 @@ export function AppShell() {
     <div className="min-h-screen bg-[#0f0e13]">
       <header className="border-b border-white/10 bg-[#13111a]">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
-          <span className="text-lg font-bold tracking-tight text-amber-400">MTG Companion</span>
+          <span className="text-lg font-bold tracking-tight text-amber-400">The Stack</span>
           <nav className="flex gap-1">
             {links.map((l) => (
               <NavLink

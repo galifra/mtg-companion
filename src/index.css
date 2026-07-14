@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0f0e13;
+  color: #e6e2f0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #16141c;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3448;
+  border-radius: 6px;
+}
+
+.mana-W { color: #f8f0c8; }
+.mana-U { color: #6fb8e8; }
+.mana-B { color: #b8a8c8; }
+.mana-R { color: #e89878; }
+.mana-G { color: #8fc888; }

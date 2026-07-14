@@ -10,7 +10,13 @@ html, body, #root {
 }
 
 body {
-  background: #0f0e13;
+  background:
+    linear-gradient(180deg, rgba(15, 14, 19, 0.88) 0%, rgba(15, 14, 19, 0.94) 45%, #0f0e13 85%),
+    url('./assets/battle-background.webp');
+  background-size: cover;
+  background-position: top center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: #e6e2f0;
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
 }

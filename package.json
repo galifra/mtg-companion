@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:full": "wrangler pages dev --proxy 5178 -- npm run dev -- --port 5178",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",

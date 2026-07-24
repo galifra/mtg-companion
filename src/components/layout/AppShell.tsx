@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { AssistantWidget } from '../shared/AssistantWidget'
 
 const links = [
   { to: '/collection', label: 'Collection' },
@@ -34,6 +35,7 @@ export function AppShell() {
         </div>
       </header>
       <Outlet />
+      <AssistantWidget />
     </div>
   )
 }
